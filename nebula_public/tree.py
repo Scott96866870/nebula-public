@@ -33,5 +33,10 @@ def public_paths(root: Path) -> Iterator[Path]:
 
 
 def require_regular_path(path: Path, root: Path) -> None:
+    """Allow ordinary files and directories, rejecting links and special entries."""
     if is_link(path):
         raise ValueError(f"Filesystem links are not supported: {path.relative_to(root).as_posix()}")
+    if not path.is_dir() and not path.is_file():
+        raise ValueError(
+            f"Special filesystem entries are not supported: {path.relative_to(root).as_posix()}"
+        )
