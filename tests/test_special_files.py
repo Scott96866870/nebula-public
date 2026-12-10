@@ -74,7 +74,7 @@ class SpecialFileTests(unittest.TestCase):
     def test_special_modes_are_rejected_by_release_operations(self):
         for mode in (stat.S_IFIFO, stat.S_IFSOCK, stat.S_IFCHR, stat.S_IFBLK):
             with self.subTest(mode=mode), TemporaryDirectory() as temporary:
-                root = Path(temporary) / "source"
+                root = Path(temporary).resolve() / "source"
                 self.make_tree(root)
                 special = root / "docs" / "stream"
                 manifest = build_manifest(root, exclude=(special,))
@@ -85,7 +85,7 @@ class SpecialFileTests(unittest.TestCase):
     def test_special_entries_do_not_inherit_ignored_directory_exemptions(self):
         for name in (".git", ".pytest_cache", "__pycache__"):
             with self.subTest(name=name), TemporaryDirectory() as temporary:
-                root = Path(temporary) / "source"
+                root = Path(temporary).resolve() / "source"
                 self.make_tree(root)
                 special = root / name
                 manifest = build_manifest(root, exclude=(special,))
@@ -95,7 +95,7 @@ class SpecialFileTests(unittest.TestCase):
 
     def test_required_public_file_cannot_be_special(self):
         with TemporaryDirectory() as temporary:
-            root = Path(temporary) / "source"
+            root = Path(temporary).resolve() / "source"
             self.make_tree(root)
             with self.special_mode(root / "README.md", stat.S_IFIFO):
                 audit = audit_public_tree(root)
@@ -108,7 +108,7 @@ class SpecialFileTests(unittest.TestCase):
 
     def test_cli_statuses_and_existing_outputs_are_preserved(self):
         with TemporaryDirectory() as temporary:
-            base = Path(temporary)
+            base = Path(temporary).resolve()
             root = base / "source"
             self.make_tree(root)
             special = root / "stream"
