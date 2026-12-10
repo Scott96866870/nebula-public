@@ -3,7 +3,7 @@
 Nebula Public Edition is a local Python toolkit for release manifests,
 integrity checks, release reports, and reproducible ZIP bundles.
 
-Current version: **0.6.9**. See [release notes](docs/CHANGELOG.md).
+Current version: **0.6.10**. See [release notes](docs/CHANGELOG.md).
 
 ## Scope
 
@@ -122,6 +122,14 @@ integrity match before packaging.
 With `--manifest`, the ZIP also omits every path listed in the manifest's
 `excluded_paths`, including the manifest itself when generated inside the tree.
 Distribute that manifest alongside the ZIP when needed.
+
+Source trees may contain only ordinary files and directories. Named pipes
+(FIFOs), filesystem sockets, and device nodes are rejected as special
+filesystem entries, even when listed in manifest exclusions. They are not
+counted as regular files. Boundary verification and reports return status
+`1`; manifest generation, manifest-backed verification/reporting, and bundle
+creation return status `2`. Existing output files remain intact. Ignored
+directory contents remain pruned under the existing traversal policy.
 
 Filesystem symbolic links, broken links, and Windows junctions/reparse points
 inside the source tree are rejected. The scanner never descends into them.

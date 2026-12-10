@@ -77,6 +77,10 @@ def audit_public_tree(root: str | Path) -> AuditReport:
                 violations.append(AuditViolation(relative.as_posix(), "blocked directory"))
             continue
 
+        if not path.is_file():
+            violations.append(AuditViolation(relative.as_posix(), "special filesystem entry"))
+            continue
+
         checked_files += 1
         if any(fnmatchcase(path.name.casefold(), pattern) for pattern in BLOCKED_PATH_PATTERNS):
             violations.append(AuditViolation(relative.as_posix(), "blocked file pattern"))

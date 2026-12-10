@@ -42,7 +42,7 @@ class PublicRelease:
 
 release = PublicRelease(
     name="Nebula Public Edition",
-    version="0.6.9",
+    version="0.6.10",
     summary="A local toolkit for cataloging, validating, verifying, comparing, reporting, and bundling public releases.",
     included=(
         "Public documentation",
