@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.10
+
+- Reject named pipes, filesystem sockets, and device nodes in public source
+  trees instead of passing the audit while silently omitting these entries
+  from integrity manifests and ZIP bundles. Count only regular files.
+- Apply the boundary policy even when a special entry is excluded by a
+  manifest. Preserve existing outputs and the established CLI error formats.
+- Add portable file-type regressions, CLI and output-preservation checks,
+  plus real named-pipe and filesystem-socket tests on POSIX systems.
+
 ## 0.6.9
 
 - Escape Markdown and HTML markup in manifest diff filenames, exclusions, and
