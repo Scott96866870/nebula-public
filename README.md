@@ -130,6 +130,7 @@ counted as regular files. Boundary verification and reports return status
 `1`; manifest generation, manifest-backed verification/reporting, and bundle
 creation return status `2`. Existing output files remain intact. Ignored
 directory contents remain pruned under the existing traversal policy.
+
 Filesystem symbolic links, broken links, and Windows junctions/reparse points
 inside the source tree are rejected. The scanner never descends into them.
 Use regular files and directories in a stable source tree while building;
